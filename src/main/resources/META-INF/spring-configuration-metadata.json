@@ -1,0 +1,43 @@
+{
+  "properties": [
+    {
+      "name": "cors.allowed-origins",
+      "type": "java.lang.String",
+      "description": "Comma-separated list of allowed CORS origins."
+    },
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "description": "Secret key used to sign liveness proof JWTs."
+    },
+    {
+      "name": "jwt.expiration",
+      "type": "java.lang.Long",
+      "description": "Liveness JWT expiration time in milliseconds (default: 300000).",
+      "defaultValue": 300000
+    },
+    {
+      "name": "user-jwt.secret",
+      "type": "java.lang.String",
+      "description": "Secret key used to sign user session JWTs."
+    },
+    {
+      "name": "user-jwt.expiration",
+      "type": "java.lang.Long",
+      "description": "User session JWT expiration time in milliseconds (default: 86400000).",
+      "defaultValue": 86400000
+    },
+    {
+      "name": "api-key.expiration-days",
+      "type": "java.lang.Integer",
+      "description": "Number of days before an API key expires (default: 90).",
+      "defaultValue": 90
+    },
+    {
+      "name": "api-key.cache-ttl-seconds",
+      "type": "java.lang.Long",
+      "description": "Redis TTL in seconds for cached API key lookups (default: 300).",
+      "defaultValue": 300
+    }
+  ]
+}

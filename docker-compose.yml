@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PORT=6379
+      - JWT_SECRET=t0pS3cr3tt0pS3cr3tt0pS3cr3tt0pS3cr3tt0pS3cr3tt0pS3cr3tt0pS3cr3t
+      - USER_JWT_SECRET=us3rS3ss10nS3cr3tK3yF0rPr0duct10nUse0nly!!Ch4ng3M3N0w!!
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/liveness_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME=liveness_user
+      - SPRING_DATASOURCE_PASSWORD=liveness_pass
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=liveness_db
+      - MYSQL_USER=liveness_user
+      - MYSQL_PASSWORD=liveness_pass
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uliveness_user", "-pliveness_pass" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10

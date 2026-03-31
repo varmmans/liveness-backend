@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: liveness-backend
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 2000
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/liveness_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:liveness_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:liveness_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,*}
+
+jwt:
+  secret: ${JWT_SECRET:defaultSecretKeyWhichShouldBeChangedInProductionEnvironmentForSecurityReasons}
+  expiration: 300000 # 5 minutes in ms
+
+user-jwt:
+  secret: ${USER_JWT_SECRET:userSecretKeyForSessionsWhichShouldBeChangedInProductionEnvironment!!}
+  expiration: 86400000 # 24 hours in ms
+
+api-key:
+  expiration-days: 90
+  cache-ttl-seconds: 300
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: alpha
+    tagsSorter: alpha
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
